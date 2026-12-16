@@ -34,7 +34,7 @@
 
 .header .text-container {
   z-index: 10;
-  padding-top: 4.5rem;
+  padding: 4.5rem 1.25rem 0;
 }
 
 .header .roles {
@@ -44,18 +44,18 @@
 }
 
 .type-line {
-  display: inline-block;
-  overflow: hidden;
-  white-space: nowrap;
-  vertical-align: bottom;
-  max-width: 100%;
-  border-right: 0.08em solid transparent;
+  display: inline;
 }
 
-html.motion .type-line {
-  width: 0;
-  border-right-color: #cc005f;
-  animation: typing 1.7s steps(16, end) 0.35s forwards, caret 0.75s step-end infinite;
+html.motion .type-line::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 0.82em;
+  margin-left: 0.14em;
+  background: #cc005f;
+  vertical-align: -0.06em;
+  animation: caret 0.75s step-end infinite;
 }
 
 .focus-word {
@@ -273,23 +273,13 @@ button:focus-visible,
   }
 
   .display-3 {
-    font-size: 2.15rem;
-  }
-
-  html.motion .type-line {
-    max-width: 100%;
-  }
-}
-
-@keyframes typing {
-  to {
-    width: 16.5ch;
+    font-size: clamp(1.85rem, 8.6vw, 2.4rem);
   }
 }
 
 @keyframes caret {
   50% {
-    border-right-color: transparent;
+    opacity: 0;
   }
 }
 
@@ -298,15 +288,10 @@ button:focus-visible,
     scroll-behavior: auto;
   }
 
-  .type-line,
+  .type-line::after,
   .project-card,
   .focus-word {
     animation: none;
     transition: none;
-  }
-
-  .type-line {
-    width: auto;
-    border-right: 0;
   }
 }

@@ -1,5 +1,18 @@
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+const typeLine = document.querySelector(".type-line");
+if (typeLine && document.documentElement.classList.contains("motion")) {
+  const fullName = typeLine.textContent;
+  let typed = 0;
+  typeLine.textContent = "";
+  const typeNext = () => {
+    typed += 1;
+    typeLine.textContent = fullName.slice(0, typed);
+    if (typed < fullName.length) window.setTimeout(typeNext, 85);
+  };
+  window.setTimeout(typeNext, 350);
+}
+
 const focusWord = document.getElementById("focus-word");
 if (focusWord && !reduceMotion) {
   const words = ["Playwright", "API", "mobile", "desktop", "performance"];
