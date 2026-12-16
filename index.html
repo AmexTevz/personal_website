@@ -28,6 +28,11 @@
     <link rel="stylesheet" href="css/font-awesome.css" />
     <link rel="stylesheet" href="css/bootstrap.css" />
     <link rel="stylesheet" href="css/styles.css" />
+    <script>
+      if (window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("motion");
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#about">Skip to content</a>
@@ -60,7 +65,9 @@
     <header id="top" class="header vh-100 text-center position-relative">
       <div class="text-container position-relative d-flex flex-column justify-content-center align-items-center h-100">
         <p class="text-primary fs-3 fw-bold text-uppercase mb-2">Hello, World.</p>
-        <h1 class="display-3 fw-bold text-white">Amiran Tevzadze</h1>
+        <h1 class="display-3 fw-bold text-white">
+          <span class="type-line">Amiran Tevzadze</span>
+        </h1>
         <p class="roles text-white text-uppercase mt-3 mb-0">Senior Software QA Engineer</p>
         <div class="d-flex flex-wrap gap-3 justify-content-center mt-4">
           <a href="#work" class="btn btn-primary btn-lg">See my work</a>
@@ -94,7 +101,9 @@
         <div class="text-center">
           <p class="eyebrow text-uppercase fw-bold text-primary mb-1">About me</p>
           <hr class="w-25 mx-auto" />
-          <h2 class="text-dark mb-4">I test web, API, mobile, and desktop software.</h2>
+          <h2 class="text-dark mb-4">
+            I do <span id="focus-word" class="focus-word text-primary">Playwright</span> testing.
+          </h2>
         </div>
         <div class="row align-items-start g-4 g-lg-5 about-content">
           <div class="col-md-4 col-lg-3 text-center">
@@ -314,12 +323,47 @@
             <p class="lead">
               Tools change faster than a fixed skill list. The habit I count on is learning the next one carefully: read the docs, try a small case, then fold it into the suite.
             </p>
-            <figure class="mb-0">
-              <blockquote class="mb-2">
-                <p>“If you don’t care about quality, you can meet any other requirement.”</p>
-              </blockquote>
-              <figcaption>Gerald M. Weinberg</figcaption>
-            </figure>
+            <div id="quotes" class="carousel slide quote-carousel" data-bs-interval="6500">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <figure class="mb-0">
+                    <blockquote>
+                      <p>“To learn effectively, you have to learn how to learn.”</p>
+                    </blockquote>
+                    <figcaption>Amiran Tevzadze</figcaption>
+                  </figure>
+                </div>
+                <div class="carousel-item">
+                  <figure class="mb-0">
+                    <blockquote>
+                      <p>“If you don’t care about quality, you can meet any other requirement.”</p>
+                    </blockquote>
+                    <figcaption>Gerald M. Weinberg</figcaption>
+                  </figure>
+                </div>
+                <div class="carousel-item">
+                  <figure class="mb-0">
+                    <blockquote>
+                      <p>“Program testing can be used to show the presence of bugs, but never to show their absence.”</p>
+                    </blockquote>
+                    <figcaption>Edsger W. Dijkstra</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#quotes" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous quote</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#quotes" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next quote</span>
+              </button>
+              <div class="carousel-indicators">
+                <button type="button" data-bs-target="#quotes" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Quote 1"></button>
+                <button type="button" data-bs-target="#quotes" data-bs-slide-to="1" aria-label="Quote 2"></button>
+                <button type="button" data-bs-target="#quotes" data-bs-slide-to="2" aria-label="Quote 3"></button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -331,14 +375,14 @@
           <div class="col-md-6">
             <div class="stat text-center">
               <i class="fas fa-clock fa-3x mt-2" aria-hidden="true"></i>
-              <p class="fs-1 mb-0">15+</p>
+              <p class="fs-1 mb-0"><span class="count-up" data-count="15">15</span>+</p>
               <h2 class="fs-6 text-uppercase">Years in QA</h2>
             </div>
           </div>
           <div class="col-md-6">
             <div class="stat text-center">
               <i class="fas fa-layer-group fa-3x mt-2" aria-hidden="true"></i>
-              <p class="fs-1 mb-0">4</p>
+              <p class="fs-1 mb-0"><span class="count-up" data-count="4">4</span></p>
               <h2 class="fs-6 text-uppercase">Web, API, mobile, desktop</h2>
             </div>
           </div>
